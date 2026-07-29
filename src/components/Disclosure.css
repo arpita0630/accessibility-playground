@@ -1,0 +1,94 @@
+/* ============================================================
+   Disclosure / Accordion Component Styles
+   ============================================================ */
+
+.disclosure-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* Item wrapper */
+.disclosure-item {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  background: var(--clr-surface-2);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.disclosure-item:has(.disclosure-btn[aria-expanded='true']) {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 1px var(--clr-primary) inset;
+}
+
+/* Toggle button */
+.disclosure-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-4) var(--sp-6);
+  border: none;
+  background: transparent;
+  color: var(--clr-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+  gap: var(--sp-4);
+  /* Override Tailwind preflight cursor:default on button */
+  cursor: pointer;
+}
+
+.disclosure-btn:hover {
+  background: rgba(108, 99, 255, 0.06);
+}
+
+.disclosure-btn[aria-expanded='true'] {
+  color: var(--clr-text);
+}
+
+/* Chevron */
+.disclosure-chevron {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--clr-text-muted);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.15s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.disclosure-btn[aria-expanded='true'] .disclosure-chevron {
+  transform: rotate(180deg);
+  color: var(--clr-primary);
+}
+
+/* Collapsible panel */
+.disclosure-panel {
+  padding: 0 var(--sp-6) var(--sp-5);
+  color: var(--clr-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  animation: disclosure-in 0.18s ease;
+}
+
+.disclosure-panel p {
+  color: var(--clr-text-muted);
+  line-height: 1.7;
+}
+
+@keyframes disclosure-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider between button and content */
+.disclosure-divider {
+  height: 1px;
+  background: var(--clr-border);
+  margin: 0 var(--sp-6) var(--sp-4);
+}
