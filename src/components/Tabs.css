@@ -30,8 +30,13 @@
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   white-space: nowrap;
+  position: relative;
+  z-index: 1;
 }
 
 .tab-btn:hover:not([aria-selected='true']) {

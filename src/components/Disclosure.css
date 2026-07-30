@@ -36,11 +36,14 @@
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
   text-align: left;
   transition: background 0.15s ease;
   gap: var(--sp-4);
-  /* Override Tailwind preflight cursor:default on button */
-  cursor: pointer;
+  position: relative;
+  z-index: 1;
 }
 
 .disclosure-btn:hover {

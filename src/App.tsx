@@ -174,15 +174,18 @@ const App: React.FC = () => {
    * When the modal is open, all background content is made inert — it is
    * removed from the Tab order and the accessibility tree, so keyboard and
    * AT users cannot accidentally interact with the background.
+   *
+   * Using conditional spread (instead of inert={undefined}) to guarantee
+   * the attribute is never present in the DOM when the modal is closed.
    */
-  const bgInert = isModalOpen ? true : undefined;
+  const inertProps = isModalOpen ? { inert: true } : {};
 
   return (
     <>
       {/* ===================================================================
           Page header — inert when modal is open
       ==================================================================== */}
-      <header className="page-header" inert={bgInert}>
+      <header className="page-header" {...inertProps}>
         <h1>Accessibility Playground</h1>
         <p>
           Three WAI-ARIA-compliant components — Modal · Tabs · Disclosure —
@@ -193,7 +196,7 @@ const App: React.FC = () => {
       {/* ===================================================================
           Main content — inert when modal is open
       ==================================================================== */}
-      <main inert={bgInert}>
+      <main {...inertProps}>
         {/* ================================================================
             Section 1 — Modal Dialog
         ================================================================ */}
